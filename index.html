@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, beautiful image gallery to explore the features of the For Refugees application.">
+  <meta name="theme-color" content="#163e36">
+  <meta name="fr-base" content="./">
+  <meta name="fr-category" content="">
+  <title>Preview of the features of the "For Refugees" application.</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/catalog.js" defer></script>
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to images</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Image library">
+      <a class="brand" href="./index.html" data-home>
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 24V10a3 3 0 0 1 3-3h13M8 16h12M16 7v17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg></span>
+        <span>For Refugees<span class="brand-caption">FEATURE PREVIEW</span></span>
+      </a>
+      <div class="nav-heading">YOUR LIBRARY</div>
+      <nav id="category-nav" aria-label="Categories"></nav>
+      <div class="sidebar-note" id="category-note">Open an image folder to see your categories here.</div>
+      <div class="sidebar-bottom">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>Yours to explore.</strong><p>Images you open stay on your device.</p></div>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <span class="breadcrumb">For Refugees <span aria-hidden="true">/</span> <strong>Image library</strong></span>
+        <div class="top-actions"><button class="button button-quiet" data-open-images><span aria-hidden="true">+</span> Add images</button><button class="button button-primary" data-open-folder><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 8V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> Open folder</button></div>
+      </header>
+      <main id="main" tabindex="-1">
+        <section class="intro" aria-labelledby="page-title">
+          <div><p class="eyebrow"><span></span> A CLOSER LOOK</p><h1 id="page-title">Preview of the features of the <em>“For Refugees”</em> application.</h1><p class="intro-copy">Every screen, in one place. Browse by category and take a closer look at the details.</p></div>
+          <div class="library-summary" aria-label="Library totals"><div><strong id="total-images">0</strong><span>Images</span></div><div><strong id="total-categories">0</strong><span>Categories</span></div></div>
+        </section>
+        <section class="library" aria-labelledby="gallery-title">
+          <div class="library-heading"><div><h2 id="gallery-title">All images</h2><p id="result-count" aria-live="polite">Your image library starts here</p></div><button id="clear-local" class="text-button" hidden>Clear local images</button></div>
+          <div class="toolbar">
+            <label class="search-field"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr-only">Search images</span><input id="search" type="search" placeholder="Search images or categories…" autocomplete="off"></label>
+            <div class="toolbar-options"><label class="sort-field"><span class="sr-only">Sort images</span><select id="sort"><option value="original">Time order</option><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></label><div class="view-toggle" role="group" aria-label="Gallery layout"><button id="grid-view" class="icon-button active" aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button><button id="list-view" class="icon-button" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" stroke-linecap="round"/></svg></button></div></div>
+          </div>
+          <div id="local-notice" class="local-notice" hidden><span>Local preview · These images are visible only to you and are cleared when you reload.</span></div>
+          <p id="import-status" class="import-status" role="status" aria-live="polite" hidden></p>
+          <div id="gallery" class="gallery"></div>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-art" aria-hidden="true"><div class="art-frame frame-back"></div><div class="art-frame frame-front"><svg viewBox="0 0 80 70" fill="none"><rect x="10" y="8" width="60" height="50" rx="7" stroke="currentColor" stroke-width="2"/><circle cx="28" cy="25" r="6" fill="currentColor" opacity=".35"/><path d="m12 50 17-15 12 10 12-17 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="art-plus">+</div></div>
+            <p class="eyebrow">MAKE ROOM FOR THE DETAILS</p><h3>Bring your screens together.</h3><p>Open your <strong>For-Refugees-app-to-features-in-image</strong> folder.<br>Subfolders become categories. Every image gets a closer look.</p><div class="empty-actions"><button class="button button-primary" data-open-folder>Choose image folder</button><button class="button button-outline" data-open-images>Select images</button></div><span class="drop-hint">Or drop images or a folder anywhere on this page</span>
+          </div>
+          <div id="no-results" class="no-results" hidden><h3>No images found</h3><p>Try a different name or browse another category.</p><button class="button button-outline" id="reset-search">Clear search</button></div>
+        </section>
+        <footer><span>For Refugees <span aria-hidden="true">·</span> Image preview</span><span>Made for a closer look.</span></footer>
+      </main>
+    </div>
+  </div>
+  <input id="folder-input" type="file" webkitdirectory multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" hidden>
+  <input id="images-input" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" hidden>
+  <div id="drop-overlay" class="drop-overlay" hidden><div><strong>Drop your images here</strong><span>Folders will be organized into categories.</span></div></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="preview-dialog" aria-labelledby="preview-title">
+    <div class="preview-layout"><div class="preview-stage"><div class="preview-top"><span id="preview-position"></span><button class="icon-button close-preview" id="close-preview" aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div id="image-stage" class="image-stage"><img id="preview-image" src="" alt=""></div><div class="preview-controls"><button class="preview-button" id="previous-image">Previous</button><button class="preview-button" id="zoom-image" aria-pressed="false">Zoom in</button><button class="preview-button" id="next-image">Next</button></div></div><aside class="preview-info"><p class="eyebrow">IMAGE PREVIEW</p><span id="preview-category" class="category-label"></span><h2 id="preview-title"></h2><p id="preview-description"></p><dl><div><dt>File</dt><dd id="preview-filename"></dd></div><div><dt>Dimensions</dt><dd id="preview-dimensions">Loading…</dd></div></dl><div class="preview-actions" id="preview-actions"><button type="button" class="button button-outline" id="update-image">Update</button><button type="button" class="button button-danger" id="delete-image">Delete</button></div><form id="update-form" class="update-form" hidden><label class="update-field"><span>Name</span><input id="update-name" type="text" maxlength="80" required autocomplete="off"></label><div class="update-form-actions"><button type="submit" class="button button-primary">Save</button><button type="button" class="button button-quiet" id="cancel-update">Cancel</button></div></form><div id="delete-confirm" class="delete-confirm" hidden><p>Delete this image from the library?</p><div class="update-form-actions"><button type="button" class="button button-danger" id="confirm-delete">Delete</button><button type="button" class="button button-quiet" id="cancel-delete">Cancel</button></div></div><a id="open-original" class="button button-outline" href="#" target="_blank" rel="noopener">Open original</a><p class="keyboard-hint">Use left and right keys to browse.<br>Press Escape to close.</p></aside></div>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to browse and preview images. No account is needed.</p></noscript>
+</body>
+</html>
