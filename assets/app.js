@@ -8,6 +8,10 @@
   const images = catalog.images.map((image) => ({ ...image, src: base + image.src }));
   const objectUrls = new Set();
   const importedFiles = new Set();
+  const canEditImages = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const reflectionObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => {
+    entries.forEach((entry) => entry.target.classList.toggle('reflection-visible', entry.isIntersecting));
+  }, { threshold: 0.15 }) : null;
   let filtered = [], activeCategory = '', currentId = '', toastTimer, importInProgress = false, localId = 0;
   const navIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>';
   const folderIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
@@ -86,6 +90,7 @@
     $('clear-local').hidden = !hasLocal; $('local-notice').hidden = !hasLocal;
   }
   function renderGallery() {
+    reflectionObserver?.disconnect();
     const term = $('search').value.trim().toLocaleLowerCase();
     filtered = images.filter((image) => (!activeCategory || image.category === activeCategory) && [image.title, image.filename, categoryName(image.category), image.description || ''].join(' ').toLocaleLowerCase().includes(term));
     if ($('sort').value === 'original') {
@@ -103,9 +108,10 @@
     $('no-results').hidden = !images.length || filtered.length > 0;
     const gallery = $('gallery'); gallery.replaceChildren();
     const fragment = document.createDocumentFragment();
-    filtered.forEach((image) => {
+    filtered.forEach((image, index) => {
       const shownTitle = displayTitle(image);
       const card = document.createElement('button'); card.className = 'image-card'; card.dataset.imageId = image.id; card.setAttribute('aria-label', 'Preview ' + shownTitle);
+      card.style.setProperty('--reflection-delay', `${(index % 4) * 0.65}s`);
       const visual = document.createElement('div'); visual.className = 'card-image';
       const img = document.createElement('img'); img.src = image.src; img.alt = image.alt || shownTitle; img.loading = 'lazy'; img.decoding = 'async';
       img.addEventListener('error', () => { img.alt = 'Image could not be loaded: ' + shownTitle; });
@@ -123,11 +129,23 @@
       card.addEventListener('click', () => showImage(image.id)); fragment.append(card);
     });
     gallery.append(fragment);
+    gallery.querySelectorAll('.image-card').forEach((card) => reflectionObserver?.observe(card));
   }
-  function setZoom(zoomed) { $('image-stage').classList.toggle('zoomed', zoomed); $('zoom-image').setAttribute('aria-pressed', String(zoomed)); $('zoom-image').textContent = zoomed ? 'Fit image' : 'Zoom in'; }
+  function setZoom(zoomed) {
+    $('image-stage').classList.toggle('zoomed', zoomed);
+    $('zoom-image').setAttribute('aria-pressed', String(zoomed));
+    $('zoom-image').textContent = zoomed ? 'Fit image' : 'Zoom in';
+    if (!zoomed) $('image-stage').scrollTo(0, 0);
+  }
+  function setPreviewDetails(visible) {
+    if (!visible && $('preview-info').contains(document.activeElement)) $('toggle-details').focus();
+    $('preview-dialog').classList.toggle('show-details', visible);
+    $('toggle-details').setAttribute('aria-expanded', String(visible));
+    $('toggle-details').textContent = visible ? 'Hide details' : 'Details';
+  }
   function showImage(id, updateLocation = true) {
     const image = images.find((item) => item.id === id); if (!image) return;
-    currentId = id; setZoom(false); $('image-stage').scrollTo(0, 0);
+    currentId = id; setZoom(false); setPreviewDetails(false);
     const shownTitle = displayTitle(image);
     $('preview-title').textContent = shownTitle; $('preview-category').textContent = categoryName(image.category);
     $('preview-description').textContent = image.description || '';
@@ -144,7 +162,12 @@
     $('preview-position').textContent = position >= 0 ? `${position + 1} of ${filtered.length}` : 'Image preview';
     $('previous-image').disabled = position <= 0; $('next-image').disabled = position < 0 || position >= filtered.length - 1;
     hideImageEditors();
-    if (!$('preview-dialog').open) { $('preview-dialog').showModal(); document.body.style.overflow = 'hidden'; }
+    if (!$('preview-dialog').open) {
+      $('preview-dialog').showModal();
+      document.body.style.overflow = 'hidden';
+      document.documentElement.classList.add('preview-open');
+      $('close-preview').focus();
+    }
     if (updateLocation) {
       const params = new URLSearchParams(); if (activeCategory) params.set('category', activeCategory); params.set('image', id);
       writeLocation(params, true);
@@ -155,6 +178,8 @@
   }
   $('preview-dialog').addEventListener('close', () => {
     document.body.style.overflow = '';
+    document.documentElement.classList.remove('preview-open');
+    setPreviewDetails(false);
     const params = new URLSearchParams(location.hash.slice(1)); params.delete('image');
     writeLocation(params, true);
     $('gallery').querySelector(`[data-image-id="${CSS.escape(currentId)}"]`)?.focus();
@@ -171,12 +196,14 @@
   $('close-preview').addEventListener('click', closePreview);
   $('previous-image').addEventListener('click', () => moveImage(-1)); $('next-image').addEventListener('click', () => moveImage(1));
   $('zoom-image').addEventListener('click', () => setZoom(!$('image-stage').classList.contains('zoomed')));
+  $('toggle-details').addEventListener('click', () => setPreviewDetails(!$('preview-dialog').classList.contains('show-details')));
   function hideImageEditors() {
     $('update-form').hidden = true;
     $('delete-confirm').hidden = true;
-    $('preview-actions').hidden = false;
+    $('preview-actions').hidden = !canEditImages;
   }
   function deleteImage(id) {
+    if (!canEditImages) return;
     const index = images.findIndex((item) => item.id === id);
     if (index < 0) return;
     const image = images[index];
@@ -192,6 +219,7 @@
     toast('Image deleted.');
   }
   $('update-image').addEventListener('click', () => {
+    if (!canEditImages) return;
     const image = images.find((item) => item.id === currentId); if (!image) return;
     $('delete-confirm').hidden = true;
     $('preview-actions').hidden = true;
@@ -203,6 +231,7 @@
   $('cancel-update').addEventListener('click', hideImageEditors);
   $('update-form').addEventListener('submit', (event) => {
     event.preventDefault();
+    if (!canEditImages) return;
     const image = images.find((item) => item.id === currentId); if (!image) return;
     const name = $('update-name').value.trim();
     if (!name) return;
@@ -214,13 +243,14 @@
     toast('Image name updated.');
   });
   $('delete-image').addEventListener('click', () => {
+    if (!canEditImages) return;
     $('update-form').hidden = true;
     $('preview-actions').hidden = true;
     $('delete-confirm').hidden = false;
     $('confirm-delete').focus();
   });
   $('cancel-delete').addEventListener('click', hideImageEditors);
-  $('confirm-delete').addEventListener('click', () => { if (currentId) deleteImage(currentId); });
+  $('confirm-delete').addEventListener('click', () => { if (canEditImages && currentId) deleteImage(currentId); });
   $('preview-dialog').addEventListener('keydown', (event) => {
     if (event.target.closest('input, textarea')) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); moveImage(event.key === 'ArrowRight' ? 1 : -1); }

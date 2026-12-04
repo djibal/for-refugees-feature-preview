@@ -2,13 +2,15 @@
 
 **Preview of the features of the "For Refugees" application.**
 
-A small, responsive HTML/CSS/JavaScript gallery with folder categories, search, grid and list layouts, and a full-size image viewer with zoom and keyboard navigation. No visitor login, backend, or JavaScript build dependencies.
+A small, responsive HTML/CSS/JavaScript gallery with folder categories, search, grid and list layouts, and a full-size image viewer with zoom and keyboard navigation. Visible grid cards have a subtle animated light reflection; reduced-motion preferences disable animations. No visitor login, backend, or JavaScript build dependencies.
+
+On phones, tapping an image opens a full-screen viewer that fits the entire screenshot without cropping. **Details** opens the image information, **Zoom in** allows panning at original size, and **Fit image** restores the complete view. The layout also adapts to landscape orientation. Update and Delete controls are available only when viewing the site on localhost; their changes remain temporary in that browser session.
 
 ## Open your Desktop images
 
 Visit the site and choose **Open folder**, then select `Desktop/For-Refugees-app-to-features-in-image`. Subfolders become categories. You can also select individual images or drag a folder into the page. Supports PNG, JPEG, WebP, GIF, AVIF and BMP. Images selected in the browser stay on the visitor's device and disappear on reload; they are never uploaded.
 
-The initial shared catalog is empty because the reference folder was not available in the Cloud workspace. No application features or reference screenshots have been invented.
+The shared catalog contains 78 app screenshots, displayed in capture order. They appear automatically when the gallery opens. Visitors can also add their own images for a temporary local preview.
 
 If the count stays at zero, use the current version of this gallery: folder import works even in viewers without `crypto.randomUUID`, with restricted History API access, or without object URL support. The persistent import message reports unreadable or unsupported files. ZIP archives must be extracted before choosing the folder; browser-picked images are temporary and clear when the page is reloaded.
 

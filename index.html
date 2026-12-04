@@ -50,7 +50,7 @@
           <div id="gallery" class="gallery"></div>
           <div id="empty-state" class="empty-state">
             <div class="empty-art" aria-hidden="true"><div class="art-frame frame-back"></div><div class="art-frame frame-front"><svg viewBox="0 0 80 70" fill="none"><rect x="10" y="8" width="60" height="50" rx="7" stroke="currentColor" stroke-width="2"/><circle cx="28" cy="25" r="6" fill="currentColor" opacity=".35"/><path d="m12 50 17-15 12 10 12-17 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="art-plus">+</div></div>
-            <p class="eyebrow">MAKE ROOM FOR THE DETAILS</p><h3>Bring your screens together.</h3><<p>Open your <strong>For-Refugees-app-to-features-in-image</strong> folder.<br>Folders inside it become categories. Every image gets a closer look.</p><div class="empty-actions"><button class="button button-primary" data-open-folder>Choose image folder</button><button class="button button-outline" data-open-images>Select images</button></div><span class="drop-hint">Or drop images or a folder anywhere on this page</span>
+            <p class="eyebrow">MAKE ROOM FOR THE DETAILS</p><h3>Bring your screens together.</h3><p>Open your <strong>For-Refugees-app-to-features-in-image</strong> folder.<br>Folders inside it become categories. Every image gets a closer look.</p><div class="empty-actions"><button class="button button-primary" data-open-folder>Choose image folder</button><button class="button button-outline" data-open-images>Select images</button></div><span class="drop-hint">Or drop images or a folder anywhere on this page</span>
           </div>
           <div id="no-results" class="no-results" hidden><h3>No images found</h3><p>Try a different name or browse another category.</p><button class="button button-outline" id="reset-search">Clear search</button></div>
         </section>
@@ -63,7 +63,27 @@
   <div id="drop-overlay" class="drop-overlay" hidden><div><strong>Drop your images here</strong><span>Folders will be organized into categories.</span></div></div>
   <div id="toast" class="toast" role="status" hidden></div>
   <dialog id="preview-dialog" aria-labelledby="preview-title">
-    <div class="preview-layout"><div class="preview-stage"><div class="preview-top"><span id="preview-position"></span><button class="icon-button close-preview" id="close-preview" aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div id="image-stage" class="image-stage"><img id="preview-image" src="" alt=""></div><div class="preview-controls"><button class="preview-button" id="previous-image">Previous</button><button class="preview-button" id="zoom-image" aria-pressed="false">Zoom in</button><button class="preview-button" id="next-image">Next</button></div></div><aside class="preview-info"><p class="eyebrow">IMAGE PREVIEW</p><span id="preview-category" class="category-label"></span><h2 id="preview-title"></h2><p id="preview-description"></p><dl><div><dt>File</dt><dd id="preview-filename"></dd></div><div><dt>Dimensions</dt><dd id="preview-dimensions">Loading…</dd></div></dl><div class="preview-actions" id="preview-actions"><button type="button" class="button button-outline" id="update-image">Update</button><button type="button" class="button button-danger" id="delete-image">Delete</button></div><form id="update-form" class="update-form" hidden><label class="update-field"><span>Name</span><input id="update-name" type="text" maxlength="80" required autocomplete="off"></label><div class="update-form-actions"><button type="submit" class="button button-primary">Save</button><button type="button" class="button button-quiet" id="cancel-update">Cancel</button></div></form><div id="delete-confirm" class="delete-confirm" hidden><p>Delete this image from the library?</p><div class="update-form-actions"><button type="button" class="button button-danger" id="confirm-delete">Delete</button><button type="button" class="button button-quiet" id="cancel-delete">Cancel</button></div></div><a id="open-original" class="button button-outline" href="#" target="_blank" rel="noopener">Open original</a><p class="keyboard-hint">Use left and right keys to browse.<br>Press Escape to close.</p></aside></div>
+    <div class="preview-layout">
+      <div class="preview-stage">
+        <div class="preview-top">
+          <span id="preview-position"></span>
+          <div class="preview-top-actions">
+            <button type="button" class="preview-button preview-details-toggle" id="toggle-details" aria-expanded="false" aria-controls="preview-info">Details</button>
+            <button class="icon-button close-preview" id="close-preview" aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+        <div id="image-stage" class="image-stage"><img id="preview-image" src="" alt=""></div>
+        <div class="preview-controls"><button class="preview-button" id="previous-image">Previous</button><button class="preview-button" id="zoom-image" aria-pressed="false">Zoom in</button><button class="preview-button" id="next-image">Next</button></div>
+      </div>
+      <aside class="preview-info" id="preview-info">
+        <p class="eyebrow">IMAGE PREVIEW</p><span id="preview-category" class="category-label"></span><h2 id="preview-title"></h2><p id="preview-description"></p>
+        <dl><div><dt>File</dt><dd id="preview-filename"></dd></div><div><dt>Dimensions</dt><dd id="preview-dimensions">Loading…</dd></div></dl>
+        <div class="preview-actions" id="preview-actions" hidden><button type="button" class="button button-outline" id="update-image">Update</button><button type="button" class="button button-danger" id="delete-image">Delete</button></div>
+        <form id="update-form" class="update-form" hidden><label class="update-field"><span>Name</span><input id="update-name" type="text" maxlength="80" required autocomplete="off"></label><div class="update-form-actions"><button type="submit" class="button button-primary">Save</button><button type="button" class="button button-quiet" id="cancel-update">Cancel</button></div></form>
+        <div id="delete-confirm" class="delete-confirm" hidden><p>Delete this image from the library?</p><div class="update-form-actions"><button type="button" class="button button-danger" id="confirm-delete">Delete</button><button type="button" class="button button-quiet" id="cancel-delete">Cancel</button></div></div>
+        <a id="open-original" class="button button-outline" href="#" target="_blank" rel="noopener">Open original</a><p class="keyboard-hint">Use left and right keys to browse.<br>Press Escape to close.</p>
+      </aside>
+    </div>
   </dialog>
   <noscript><p class="noscript">Enable JavaScript to browse and preview images. No account is needed.</p></noscript>
 </body>
