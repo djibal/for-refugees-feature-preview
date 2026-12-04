@@ -1,6 +1,6 @@
 # For Refugees · Image preview
 
-**Preview of the features of the "For Refugees" application.**
+[Preview of the features of the 🕊️For Refugees 🕊️ app](https://djibal.github.io/for-refugees-feature-preview/)
 
 A small, responsive HTML/CSS/JavaScript gallery with folder categories, search, grid and list layouts, and a full-size image viewer with zoom and keyboard navigation. Visible grid cards have a subtle animated light reflection; reduced-motion preferences disable animations. No visitor login, backend, or JavaScript build dependencies.
 
